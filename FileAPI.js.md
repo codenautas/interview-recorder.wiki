@@ -5,14 +5,31 @@ Depende de:
   * cordova.js
   * org.apache.cordova.file
 
+Define: 
+  * objeto `fileApi`
+
 ## Propiedades
 
-### `fileapi.dir`
+### `fileApi.dir`
 [*{DirectoryEntry}*](http://docs.phonegap.com/en/edge/cordova_file_file.md.html#DirectoryEntry)
 
 la propiedad se asigna al inicializar el objeto a traves del metodo `initialize()`, hasta entonces sera `undefined`.
 
 ## Metodos
 
-### initialize(callback)
-Inicializa el objeto `fileapi` llamando a `window.resolveLocalFileSystemURL(path)` y asignando la propiedad `fileapi.dir` al *DirectoryEntry* que devuelve ese llamado. Se configura `fileapi.dir` como directorio *raiz* para trabajar con archivos y directorios.
+### `initialize(callback)`
+Inicializa el objeto `fileApi` llamando a `window.resolveLocalFileSystemURL(path)` y asignando la propiedad `fileApi.dir` al *DirectoryEntry* que devuelve ese llamado. Se configura `fileApi.dir` como directorio *raiz* para trabajar con archivos y directorios. Ejecuta la funcion *callback* provista como argumento.
+
+**Argumentos**
+  * callback - *{Function}*: funcion que se ejecuta cuando el llamado a `initialize()` se completa. La funcion recibe:
+    * error - *{Object/String}*: si hay algun error, vuelve como primer parametro, de lo contrario es `null`
+    * dirEntry - *{DirectoryEntry}*: la referencia al objeto *DirectoryEntry* que queda asignado en `fileApi.dir`, por defecto se usa `cordova.file.externalDataDirectory`, variable provista por el file plugin
+
+### `writeTextFile(nombre, contenido, callback)`
+Escribe un archivo de texto `nombre` usando `contenido`. Ejecuta la funcion `callback` cuando la operacion termina. Si el archivo no existe es creado durante el proceso.
+
+**Argumentos**
+  * nombre - *{String}*: nombre del archivo a crear/grabar, relativo a la ruta de `fileApi.dir`. No pueden escribirse archivos en niveles superiores a `fileApi.dir`
+  * contenido - *{String}*: contenido a grabar en el archivo
+  * callback - *{Function}*: funcion a ejecutar cuando el proceso termina. Esta funcion recibe como argumento:
+    * content - *{String}*: el contenido que se guardo en el archivo
