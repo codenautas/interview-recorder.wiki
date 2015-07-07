@@ -8,7 +8,7 @@ Depende de:
 ## Propiedades
 
 ### `fileapi.dir`
-*{DirectoryEntry}*
+[*{DirectoryEntry}*](http://docs.phonegap.com/en/edge/cordova_file_file.md.html#DirectoryEntry)
 
 la propiedad se asigna al inicializar el objeto a traves del metodo `initialize()`, hasta entonces sera `undefined`.
 
