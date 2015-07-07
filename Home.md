@@ -2,16 +2,16 @@
 
 ## Librerias y framework
 
-  * jQuery 1.11.1
-  * jQuery Mobile 1.4.5
-  * jQuery Touch Punch
-  * Cordova 4.3.0
-  * Phonegap 4.2.0-0.26.0
+  * [jQuery 1.11.1](http://api.jquery.com/)
+  * [jQuery Mobile 1.4.5](http://api.jquerymobile.com/)
+  * [jQuery Touch Punch](http://touchpunch.furf.com/)
+  * [Cordova 4.3.0](http://cordova.apache.org/docs/en/4.0.0/index.html)
+  * [Phonegap 4.2.0-0.26.0](http://docs.phonegap.com/en/4.0.0/index.html)
 
 ## Plugins
 
-### org.apache.cordova.media
-### org.apache.cordova.file
+### [org.apache.cordova.media](http://docs.phonegap.com/en/edge/cordova_media_media.md.html)
+### [org.apache.cordova.file](http://docs.phonegap.com/en/edge/cordova_file_file.md.html)
 
 ## Inicializacion
 
