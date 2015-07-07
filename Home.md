@@ -17,9 +17,9 @@
 
 La inicializacion se realiza en el archivo www/index.js cuando los 3 eventos de carga principales se cumplen
 
-  * Carga de DOM - $(document).ready()
-  * Inicializacion de jQueryMobile - mobileinit event
-  * Cordova - deviceReady event
+  * Carga de DOM - `$(document).ready()`
+  * Inicializacion de jQueryMobile - `mobileinit` event
+  * Cordova - `deviceready` event
 
 Referencia: [index.js](index.js)
 
