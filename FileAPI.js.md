@@ -25,6 +25,8 @@ Inicializa el objeto `fileApi` llamando a `window.resolveLocalFileSystemURL(path
     * error - *{Object/String}*: si hay algun error, vuelve como primer parametro, de lo contrario es `null`
     * dirEntry - *{DirectoryEntry}*: la referencia al objeto *DirectoryEntry* que queda asignado en `fileApi.dir`, por defecto se usa `cordova.file.externalDataDirectory`, variable provista por el file plugin
 
+----------
+
 ### `writeTextFile(nombre, contenido, callback)`
 Escribe un archivo de texto `nombre` usando `contenido`. Ejecuta la funcion `callback` cuando la operacion termina. Si el archivo no existe es creado durante el proceso.
 
@@ -33,3 +35,26 @@ Escribe un archivo de texto `nombre` usando `contenido`. Ejecuta la funcion `cal
   * contenido - *{String}*: contenido a grabar en el archivo
   * callback - *{Function}*: funcion a ejecutar cuando el proceso termina. Esta funcion recibe como argumento:
     * content - *{String}*: el contenido que se guardo en el archivo
+
+----------
+
+### `getDir(nombre, callback)`
+Obtiene una referencia a un directorio relativo a `fileApi.dir`. De no existir el directorio, se crea.
+
+**Argumentos**
+  * nombre - *{String}*: el nombre del directorio que se desea obtener
+  * callback - *{Function}*: funcion que se ejecuta cuando el comando termina de procesarse. La funcion recibe:
+    * error - *{Object/String}*: el error, si existiera alguno, de lo contrario `null`
+    * dir - *{DirectoryEntry}*: la referencia al objeto *DirectoryEntry* que representa el directorio requerido
+
+----------
+
+### `readDir(directoryEntry, callback)`
+...
+
+----------
+
+### `onError(error)`
+Funcion generica que se asigna a todas las llamadas que requieren un *fail callback*. De momento solo escribe a `console`
+
+----------
