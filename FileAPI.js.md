@@ -47,6 +47,26 @@ Obtiene el contenido de un directorio en base a un *[DirectoryEntry]*. Intername
     * error - *{Object/String}*: el error, si existiera alguno, de lo contrario `null`
     * entries - *{Array}*: un array de *[DirectoryEntry]* y *[FileEntry]*
 
+
+**Ejemplo**
+Crear y obtener la referencia al directorio `audio` y todos los archivos que contenga (`getDir` y `readDir`):
+```javascript
+// obtenemos la referencia al directorio audio
+fileApi.getDir('audio', function(err, dirEntry) {
+  if(err) {
+    console.log('error obteniendo directorio audio');
+    console.log(err);
+    return;
+  }
+  // con el directoryEntry que devuelve obtenemos
+  // el contenido del directorio y lo listamos en consola
+  fileApi.readDir(dirEntry, function(contenido) {
+    $.each(contenido, function(i,e){
+      console.log(e);
+    });
+  });
+});
+```
 ----------
 
 ### `writeTextFile(nombre, contenido, callback)`
@@ -58,6 +78,13 @@ Escribe un archivo de texto `nombre` usando `contenido`. Ejecuta la funcion `cal
   * callback - *{Function}*: funcion a ejecutar cuando el proceso termina. Esta funcion recibe como argumentos:
     * content - *{String}*: el contenido que se guardo en el archivo
 
+**Ejemplo**
+Escribir 'hola' en un archivo *hola.txt*:
+```javascript
+fileApi.writeTextFile('hola.txt', 'hola', function(contenido){
+  console.log('se escribio "hola" en el archivo "hola.txt"');
+});
+```
 ----------
 
 ### `readTextFile(nombre, callback)`
@@ -68,6 +95,14 @@ Obtiene el contenido de un archivo de texto *nombre* y ejecuta el callback con e
   * callback - *{Function}*: funcion a ejecutar cuando el proceso termina. Esta funcion recibe como argumentos:
     * contenido - *{String}*: el contenido del archivo leido
 
+**Ejemplo**
+Obtener el contenido del archivo de texto *hola.txt*:
+```javascript
+fileApi.readTextFile('hola.txt', function(contenido){
+  console.log('El contenido de "hola.txt" es:');
+  console.log(contenido);
+});
+```
 ----------
 
 ### `onError(error)`
