@@ -27,19 +27,8 @@ Inicializa el objeto `fileApi` llamando a `window.resolveLocalFileSystemURL(path
 
 ----------
 
-### `writeTextFile(nombre, contenido, callback)`
-Escribe un archivo de texto `nombre` usando `contenido`. Ejecuta la funcion `callback` cuando la operacion termina. Si el archivo no existe es creado durante el proceso.
-
-**Argumentos**
-  * nombre - *{String}*: nombre del archivo a crear/grabar, relativo a la ruta de `fileApi.dir`. No pueden escribirse archivos en niveles superiores a `fileApi.dir`
-  * contenido - *{String}*: contenido a grabar en el archivo
-  * callback - *{Function}*: funcion a ejecutar cuando el proceso termina. Esta funcion recibe como argumento:
-    * content - *{String}*: el contenido que se guardo en el archivo
-
-----------
-
 ### `getDir(nombre, callback)`
-Obtiene una referencia a un directorio relativo a `fileApi.dir`. De no existir el directorio, se crea.
+Obtiene una referencia *DirectoryEntry* a un directorio relativo a `fileApi.dir`. De no existir el directorio, se crea.
 
 **Argumentos**
   * nombre - *{String}*: el nombre del directorio que se desea obtener
@@ -50,11 +39,36 @@ Obtiene una referencia a un directorio relativo a `fileApi.dir`. De no existir e
 ----------
 
 ### `readDir(directoryEntry, callback)`
-...
+Obtiene el contenido de un directorio en base a un *DirectoryEntry*. Internamente la funcion crea un `reader` sobre el *DirectoryEntry* y ejecuta el callback con el resultado de `readEntries()`.
+
+**Argumentos**
+  * directoryEntry - *{DirectoryEntry}*: el directorio del cual se quiere obtener el listado de directorios y archivos
+  * callback - *{Function}*: funcion que se ejecuta cuando el comando termina de procesarse. La funcion recibe:
+    * error - *{Object/String}*: el error, si existiera alguno, de lo contrario `null`
+    * entries - *{Array}*: un array de *{DirectoryEntry}* y *{FileEntry}*
+
+----------
+
+### `writeTextFile(nombre, contenido, callback)`
+Escribe un archivo de texto `nombre` usando `contenido`. Ejecuta la funcion `callback` cuando la operacion termina. Si el archivo no existe es creado durante el proceso.
+
+**Argumentos**
+  * nombre - *{String}*: nombre del archivo a crear/grabar, relativo a la ruta de `fileApi.dir`. No pueden escribirse archivos en niveles superiores a `fileApi.dir`
+  * contenido - *{String}*: contenido a grabar en el archivo
+  * callback - *{Function}*: funcion a ejecutar cuando el proceso termina. Esta funcion recibe como argumentos:
+    * content - *{String}*: el contenido que se guardo en el archivo
+
+----------
+
+### `readTextFile(nombre, callback)`
+Obtiene el contenido de un archivo de texto *nombre* y ejecuta el callback con el resultado. El archivo tiene que ser relativo a `fileApi.dir`
+
+**Argumentos**
+  * nombre - *{String}*: el nombre del archivo a leer
+  * callback - *{Function}*: funcion a ejecutar cuando el proceso termina. Esta funcion recibe como argumentos:
+    * contenido - *{String}*: el contenido del archivo leido
 
 ----------
 
 ### `onError(error)`
 Funcion generica que se asigna a todas las llamadas que requieren un *fail callback*. De momento solo escribe a `console`
-
-----------
