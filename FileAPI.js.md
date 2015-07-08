@@ -11,9 +11,9 @@ Define:
 ## Propiedades
 
 ### `fileApi.dir`
-[*{DirectoryEntry}*](http://docs.phonegap.com/en/edge/cordova_file_file.md.html#DirectoryEntry)
+*{[DirectoryEntry]}*
 
-la propiedad se asigna al inicializar el objeto a traves del metodo `initialize()`, hasta entonces sera `undefined`.
+la propiedad se asigna al inicializar el objeto a traves del metodo `initialize()`, hasta entonces sera `undefined`. Una vez asignado, el valor de `fileApi.dir` es un [DirectoryEntry] en referencia al directorio [cordova.file.externalDataDirectory]
 
 ## Metodos
 
@@ -23,29 +23,29 @@ Inicializa el objeto `fileApi` llamando a `window.resolveLocalFileSystemURL(path
 **Argumentos**
   * callback - *{Function}*: funcion que se ejecuta cuando el llamado a `initialize()` se completa. La funcion recibe:
     * error - *{Object/String}*: si hay algun error, vuelve como primer parametro, de lo contrario es `null`
-    * dirEntry - *{DirectoryEntry}*: la referencia al objeto *DirectoryEntry* que queda asignado en `fileApi.dir`, por defecto se usa `cordova.file.externalDataDirectory`, variable provista por el file plugin
+    * dirEntry - *{DirectoryEntry}*: la referencia al objeto *[DirectoryEntry]* que queda asignado en `fileApi.dir`, por defecto se usa `[cordova.file.externalDataDirectory]`, variable provista por el file plugin
 
 ----------
 
 ### `getDir(nombre, callback)`
-Obtiene una referencia *DirectoryEntry* a un directorio relativo a `fileApi.dir`. De no existir el directorio, se crea.
+Obtiene una referencia *[DirectoryEntry]* a un directorio relativo a `fileApi.dir`. De no existir el directorio, se crea.
 
 **Argumentos**
   * nombre - *{String}*: el nombre del directorio que se desea obtener
   * callback - *{Function}*: funcion que se ejecuta cuando el comando termina de procesarse. La funcion recibe:
     * error - *{Object/String}*: el error, si existiera alguno, de lo contrario `null`
-    * dir - *{DirectoryEntry}*: la referencia al objeto *DirectoryEntry* que representa el directorio requerido
+    * dir - *{DirectoryEntry}*: la referencia al objeto *[DirectoryEntry]* que representa el directorio requerido
 
 ----------
 
 ### `readDir(directoryEntry, callback)`
-Obtiene el contenido de un directorio en base a un *DirectoryEntry*. Internamente la funcion crea un `reader` sobre el *DirectoryEntry* y ejecuta el callback con el resultado de `readEntries()`.
+Obtiene el contenido de un directorio en base a un *[DirectoryEntry]*. Internamente la funcion crea un `reader` sobre el *[DirectoryEntry]* y ejecuta el callback con el resultado de `readEntries()`.
 
 **Argumentos**
   * directoryEntry - *{DirectoryEntry}*: el directorio del cual se quiere obtener el listado de directorios y archivos
   * callback - *{Function}*: funcion que se ejecuta cuando el comando termina de procesarse. La funcion recibe:
     * error - *{Object/String}*: el error, si existiera alguno, de lo contrario `null`
-    * entries - *{Array}*: un array de *{DirectoryEntry}* y *{FileEntry}*
+    * entries - *{Array}*: un array de *[DirectoryEntry]* y *[FileEntry]*
 
 ----------
 
@@ -72,3 +72,7 @@ Obtiene el contenido de un archivo de texto *nombre* y ejecuta el callback con e
 
 ### `onError(error)`
 Funcion generica que se asigna a todas las llamadas que requieren un *fail callback*. De momento solo escribe a `console`
+
+
+[DirectoryEntry]: http://docs.phonegap.com/en/edge/cordova_file_file.md.html#DirectoryEntry
+[FileEntry]: http://docs.phonegap.com/en/edge/cordova_file_file.md.html#FileEntry
