@@ -10,8 +10,11 @@
 
 ## Plugins
 
-### [org.apache.cordova.media](http://docs.phonegap.com/en/edge/cordova_media_media.md.html)
-### [org.apache.cordova.file](http://docs.phonegap.com/en/edge/cordova_file_file.md.html)
+### org.apache.cordova.media
+[Documentacion](http://docs.phonegap.com/en/edge/cordova_media_media.md.html) | [Repositorio del plugin](https://github.com/apache/cordova-plugin-file)
+
+### org.apache.cordova.file
+[Documentacion](http://docs.phonegap.com/en/edge/cordova_file_file.md.html) | [Repositorio del plugin](https://github.com/apache/cordova-plugin-media)
 
 ## Inicializacion
 
