@@ -23,7 +23,7 @@ Inicializa el objeto `fileApi` llamando a `window.resolveLocalFileSystemURL(path
 **Argumentos**
   * callback - *{Function}*: funcion que se ejecuta cuando el llamado a `initialize()` se completa. La funcion recibe:
     * error - *{Object/String}*: si hay algun error, vuelve como primer parametro, de lo contrario es `null`
-    * dirEntry - *{DirectoryEntry}*: la referencia al objeto *[DirectoryEntry]* que queda asignado en `fileApi.dir`, por defecto se usa `[cordova.file.externalDataDirectory]`, variable provista por el file plugin
+    * dirEntry - *{DirectoryEntry}*: la referencia al objeto *[DirectoryEntry]* que queda asignado en `fileApi.dir`, por defecto se usa [cordova.file.externalDataDirectory], variable provista por el file plugin
 
 ----------
 
@@ -76,3 +76,4 @@ Funcion generica que se asigna a todas las llamadas que requieren un *fail callb
 
 [DirectoryEntry]: http://docs.phonegap.com/en/edge/cordova_file_file.md.html#DirectoryEntry
 [FileEntry]: http://docs.phonegap.com/en/edge/cordova_file_file.md.html#FileEntry
+[cordova.file.externalDataDirectory]: https://github.com/apache/cordova-plugin-file
