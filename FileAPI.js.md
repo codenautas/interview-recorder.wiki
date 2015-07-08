@@ -2,8 +2,8 @@
 `www/js/fileapi.js`
 
 Depende de:
-  * cordova.js
-  * org.apache.cordova.file
+  * [cordova.js](http://cordova.apache.org/docs/en/4.0.0/index.html)
+  * [org.apache.cordova.file](http://docs.phonegap.com/en/edge/cordova_file_file.md.html)
 
 Define: 
   * objeto `fileApi`
