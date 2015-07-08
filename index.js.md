@@ -15,4 +15,4 @@ $.when(deviceReady, jqmReady, documentReady).then(init);
 ```
 Configura jQueryMobile con las [optimizaciones recomendadas](http://demos.jquerymobile.com/1.3.2/faq/how-configure-phonegap-cordova.html) para una aplicacion de Phonegap.
 
-Inicializa [`fileApi`](FileApi.js) y ejecuta el callback para terminar de inicializar los objetos de la aplicacion.
+Inicializa [`fileApi`](FileAPI.js) y ejecuta el callback para terminar de inicializar los objetos de la aplicacion.
