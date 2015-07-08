@@ -49,6 +49,7 @@ Obtiene el contenido de un directorio en base a un *[DirectoryEntry]*. Intername
 
 
 **Ejemplo**
+
 Crear y obtener la referencia al directorio `audio` y todos los archivos que contenga (`getDir` y `readDir`):
 ```javascript
 // obtenemos la referencia al directorio audio
@@ -79,6 +80,7 @@ Escribe un archivo de texto `nombre` usando `contenido`. Ejecuta la funcion `cal
     * content - *{String}*: el contenido que se guardo en el archivo
 
 **Ejemplo**
+
 Escribir 'hola' en un archivo *hola.txt*:
 ```javascript
 fileApi.writeTextFile('hola.txt', 'hola', function(contenido){
@@ -96,6 +98,7 @@ Obtiene el contenido de un archivo de texto *nombre* y ejecuta el callback con e
     * contenido - *{String}*: el contenido del archivo leido
 
 **Ejemplo**
+
 Obtener el contenido del archivo de texto *hola.txt*:
 ```javascript
 fileApi.readTextFile('hola.txt', function(contenido){
