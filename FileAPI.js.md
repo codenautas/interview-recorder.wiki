@@ -18,7 +18,7 @@ la propiedad se asigna al inicializar el objeto a traves del metodo `initialize(
 ## Metodos
 
 ### `initialize(callback)`
-Inicializa el objeto `fileApi` llamando a `window.resolveLocalFileSystemURL(path)` y asignando la propiedad `fileApi.dir` al *DirectoryEntry* que devuelve ese llamado. Se configura `fileApi.dir` como directorio *raiz* para trabajar con archivos y directorios. Ejecuta la funcion *callback* provista como argumento.
+Inicializa el objeto `fileApi` llamando a `window.resolveLocalFileSystemURL(path)` y asignando la propiedad `fileApi.dir` al *[DirectoryEntry]* que devuelve ese llamado. Se configura `fileApi.dir` como directorio *raiz* para trabajar con archivos y directorios. Ejecuta la funcion *callback* provista como argumento.
 
 **Argumentos**
   * callback - *{Function}*: funcion que se ejecuta cuando el llamado a `initialize()` se completa. La funcion recibe:
@@ -71,7 +71,7 @@ fileApi.getDir('audio', function(err, dirEntry) {
 ----------
 
 ### `writeTextFile(nombre, contenido, callback)`
-Escribe un archivo de texto `nombre` usando `contenido`. Ejecuta la funcion `callback` cuando la operacion termina. Si el archivo no existe es creado durante el proceso.
+Escribe el `contenido` provisto en un archivo de texto `nombre`. Ejecuta la funcion `callback` cuando la operacion termina. Si el archivo no existe es creado durante el proceso.
 
 **Argumentos**
   * nombre - *{String}*: nombre del archivo a crear/grabar, relativo a la ruta de `fileApi.dir`. No pueden escribirse archivos en niveles superiores a `fileApi.dir`
