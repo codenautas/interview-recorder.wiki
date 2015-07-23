@@ -49,4 +49,8 @@ Busca el archivo con el nombre `entrevistas.json`,  donde están grabadas las en
 **Argumentos**
   * callback - *{Function}*: funcion que se ejecuta cuando el comando termina de procesarse. La funcion  recibe: 
     * error - *{Object/String}*: el error, si existiera alguno, de lo contrario `null`.
-    * content - *{FileEntry}*: la referencia al objeto *[fileEntry]* que representa el archivo buscado.
+    * ~~content - *{FileEntry}*: la referencia al objeto *[fileEntry]* que representa el archivo buscado.~~
+    * content - *{String}*: contenido del archivo de entrevistas en formato de texto. Resultado de `JSON.stringify(entrevistas.lista)`
+
+
+[FileEntry]: http://docs.phonegap.com/en/edge/cordova_file_file.md.html#FileEntry
